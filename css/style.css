@@ -675,3 +675,25 @@ footer {
     width: 78%;
   }
 }
+/* GALERIA DE VÍDEOS PARA COMPUTADOR */
+@media (min-width: 769px) {
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+    overflow: visible;
+    padding: 0;
+  }
+
+  .cards-grid .card {
+    width: 100%;
+    min-width: 0;
+    flex: initial;
+  }
+
+  .cards-grid .card.aspect-9-16 img {
+    aspect-ratio: 9 / 16;
+    max-height: 380px;
+    object-fit: cover;
+  }
+}
