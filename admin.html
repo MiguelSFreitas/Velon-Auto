@@ -4,147 +4,270 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Administração | Velon Auto</title>
 
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/img/velon-favicon.png" type="image/png">
+
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
+        /* =========================================
+           ÁREA ADMINISTRATIVA
+           ========================================= */
+
+        .admin-main {
+            min-height: 70vh;
+            padding: 55px 5%;
+            background: var(--bg-page, #F8F9FA);
         }
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #F8F9FA;
-            color: #4B4C4D;
-            min-height: 100vh;
-        }
-
-        header {
-            background: #E5E5E5;
-            padding: 18px 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        header h1 {
-            color: #0D70EE;
-            font-size: 23px;
-        }
-
-        .container {
-            max-width: 1000px;
-            width: 92%;
-            margin: 35px auto;
-        }
-
-        .painel {
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 3px 15px rgba(0,0,0,.07);
-            margin-bottom: 25px;
-        }
-
-        h2 {
-            margin-bottom: 20px;
-            color: #333;
-        }
-
-        label {
-            display: block;
-            font-weight: bold;
-            margin: 15px 0 7px;
-        }
-
-        input, textarea, select {
+        .admin-container {
             width: 100%;
-            padding: 12px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-size: 15px;
-            font-family: inherit;
+            max-width: 1100px;
+            margin: 0 auto;
         }
 
-        textarea {
+        .admin-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .admin-heading h1 {
+            color: var(--accent-color, #0D70EE);
+            margin-bottom: 10px;
+        }
+
+        .admin-heading p {
+            color: var(--text-color, #4B4C4D);
+        }
+
+        .admin-panel {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #e5e5e5;
+            box-shadow: 0 3px 15px rgba(0,0,0,.06);
+            margin-bottom: 30px;
+        }
+
+        .admin-panel h2 {
+            margin-bottom: 22px;
+        }
+
+        .admin-form label {
+            display: block;
+            font-weight: 600;
+            margin: 17px 0 8px;
+        }
+
+        .admin-form input:not([type="checkbox"]),
+        .admin-form textarea,
+        .admin-form select {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d7d7d7;
+            border-radius: 6px;
+            background: #fff;
+            color: #4B4C4D;
+            font: inherit;
+            outline: none;
+        }
+
+        .admin-form input:focus,
+        .admin-form textarea:focus,
+        .admin-form select:focus {
+            border-color: #0D70EE;
+            box-shadow: 0 0 0 3px rgba(13,112,238,.10);
+        }
+
+        .admin-form textarea {
+            min-height: 110px;
             resize: vertical;
-            min-height: 90px;
         }
 
-        input[type="checkbox"] {
-            width: auto;
-            margin-right: 8px;
+        .admin-form input[type="file"] {
+            padding: 10px;
         }
 
-        .btn {
-            background: #0D70EE;
-            color: white;
-            border: 0;
-            padding: 12px 20px;
-            border-radius: 6px;
+        .admin-form input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: #0D70EE;
+            vertical-align: middle;
+        }
+
+        .admin-help {
+            display: block;
+            color: #777;
+            margin-top: 7px;
+            font-size: 13px;
+        }
+
+        .admin-checkbox {
+            display: flex !important;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .admin-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            margin-top: 22px;
+        }
+
+        .admin-actions .btn {
+            border: none;
             cursor: pointer;
-            font-size: 15px;
-            margin-top: 18px;
         }
 
-        .btn:hover {
-            background: #0a5bc3;
+        .admin-actions button:disabled {
+            opacity: .6;
+            cursor: wait;
         }
 
-        .btn-secundario {
-            background: #555;
+        .admin-button-secondary {
+            background: #555 !important;
+            color: #fff !important;
         }
 
-        .btn-excluir {
-            background: #dc3545;
+        .admin-button-danger {
+            background: #dc3545 !important;
+            color: #fff !important;
         }
 
-        .btn-editar {
-            background: #198754;
+        .admin-button-edit {
+            background: #198754 !important;
+            color: #fff !important;
         }
 
-        .acoes {
+        .admin-message {
+            margin-top: 15px;
+            font-weight: 600;
+            color: #0D70EE;
+            overflow-wrap: anywhere;
+        }
+
+        .admin-login {
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .admin-login .btn {
+            width: 100%;
+            margin-top: 24px;
+            cursor: pointer;
+        }
+
+        .admin-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 22px;
+        }
+
+        .admin-item {
+            background: #fff;
+            border: 1px solid #e5e5e5;
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .admin-item img {
+            display: block;
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            background: #eee;
+        }
+
+        .admin-item-content {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .admin-item h3 {
+            margin-bottom: 10px;
+        }
+
+        .admin-item p {
+            margin-bottom: 9px;
+            overflow-wrap: anywhere;
+        }
+
+        .admin-item-status {
+            font-size: 13px;
+            font-weight: bold;
+            color: #198754;
+        }
+
+        .admin-item-status.unpublished {
+            color: #dc3545;
+        }
+
+        .admin-item-actions {
             display: flex;
             gap: 8px;
             flex-wrap: wrap;
+            margin-top: auto;
+            padding-top: 12px;
         }
 
-        .conteudo-item {
-            border: 1px solid #ddd;
-            padding: 16px;
-            border-radius: 8px;
-            margin-bottom: 15px;
-        }
-
-        .conteudo-item img {
-            width: 100%;
-            max-width: 160px;
-            aspect-ratio: 9 / 16;
-            object-fit: cover;
-            border-radius: 6px;
-            margin: 12px 0;
-        }
-
-        .status {
-            margin-top: 12px;
+        .admin-item-actions .btn {
+            margin: 0;
+            padding: 10px 14px;
             font-size: 14px;
-            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        .admin-empty {
+            padding: 25px;
+            text-align: center;
+            color: #777;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .admin-top-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .admin-top-actions .btn {
+            margin: 0;
         }
 
         .oculto {
-            display: none;
+            display: none !important;
         }
 
-        @media(max-width: 600px) {
-            .painel {
-                padding: 18px;
+        @media (max-width: 650px) {
+            .admin-main {
+                padding: 35px 4%;
             }
 
-            header h1 {
-                font-size: 19px;
+            .admin-panel {
+                padding: 20px;
+            }
+
+            .admin-heading h1 {
+                font-size: 27px;
+            }
+
+            .admin-top-actions {
+                justify-content: center;
+            }
+
+            .admin-item-actions .btn {
+                flex: 1;
             }
         }
     </style>
@@ -152,118 +275,220 @@
 
 <body>
 
-<header>
-    <h1>Velon Auto | Administração</h1>
-    <button id="btn-sair" class="btn btn-secundario oculto">
-        Sair
-    </button>
-</header>
+    <!-- =========================================
+         CABEÇALHO ORIGINAL VELON AUTO
+         ========================================= -->
 
-<main class="container">
+    <div id="site-header"></div>
 
-    <!-- LOGIN -->
-    <section id="area-login" class="painel">
-        <h2>Acesso administrativo</h2>
+    <main class="admin-main">
 
-        <form id="form-login">
-            <label for="email">E-mail</label>
-            <input
-                type="email"
-                id="email"
-                required
-                autocomplete="username"
-            >
+        <div class="admin-container">
 
-            <label for="senha">Senha</label>
-            <input
-                type="password"
-                id="senha"
-                required
-                autocomplete="current-password"
-            >
+            <!-- TÍTULO -->
 
-            <button type="submit" class="btn">
-                Entrar
-            </button>
-        </form>
-
-        <p id="mensagem-login" class="status"></p>
-    </section>
-
-    <!-- PAINEL -->
-    <section id="area-admin" class="oculto">
-
-        <div class="painel">
-            <h2 id="titulo-formulario">Cadastrar conteúdo</h2>
-
-            <form id="form-conteudo">
-
-                <input type="hidden" id="conteudo-id">
-
-                <label for="titulo">Título</label>
-                <input type="text" id="titulo" required maxlength="200">
-
-                <label for="descricao">Descrição</label>
-                <textarea id="descricao"></textarea>
-
-                <label for="imagem">Imagem</label>
-                <input
-                    type="file"
-                    id="imagem"
-                    accept="image/jpeg,image/png,image/webp"
-                >
-                <small>JPG, PNG ou WEBP. Máximo de 5 MB.</small>
-
-                <label for="video-url">Link do vídeo</label>
-                <input
-                    type="url"
-                    id="video-url"
-                    placeholder="https://www.instagram.com/..."
-                    required
-                >
-
-                <label for="plataforma">Plataforma</label>
-                <select id="plataforma">
-                    <option value="Instagram">Instagram</option>
-                    <option value="YouTube">YouTube</option>
-                    <option value="TikTok">TikTok</option>
-                    <option value="Outro">Outro</option>
-                </select>
-
-                <label>
-                    <input type="checkbox" id="publicado" checked>
-                    Publicar no site
-                </label>
-
-                <button type="submit" class="btn" id="btn-salvar">
-                    Salvar conteúdo
-                </button>
-
-                <button
-                    type="button"
-                    class="btn btn-secundario oculto"
-                    id="btn-cancelar"
-                >
-                    Cancelar edição
-                </button>
-
-                <p id="mensagem-admin" class="status"></p>
-
-            </form>
-        </div>
-
-        <div class="painel">
-            <h2>Conteúdos cadastrados</h2>
-            <div id="lista-conteudos">
-                Carregando conteúdos...
+            <div class="admin-heading">
+                <h1>Área Administrativa</h1>
+                <p>Gerencie os conteúdos publicados na Velon Auto.</p>
             </div>
+
+            <!-- LOGIN -->
+
+            <section id="area-login" class="admin-panel admin-login">
+
+                <h2>Acesso administrativo</h2>
+
+                <p>
+                    Entre com seu e-mail e senha para gerenciar os conteúdos.
+                </p>
+
+                <form id="form-login" class="admin-form">
+
+                    <label for="email">E-mail</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        required
+                        autocomplete="username"
+                    >
+
+                    <label for="senha">Senha</label>
+
+                    <input
+                        type="password"
+                        id="senha"
+                        required
+                        autocomplete="current-password"
+                    >
+
+                    <button type="submit" class="btn">
+                        Entrar no painel
+                    </button>
+
+                </form>
+
+                <p id="mensagem-login" class="admin-message"></p>
+
+            </section>
+
+            <!-- PAINEL ADMINISTRATIVO -->
+
+            <section id="area-admin" class="oculto">
+
+                <div class="admin-top-actions">
+                    <a href="/index.html" class="btn">
+                        Ver site
+                    </a>
+
+                    <button
+                        type="button"
+                        id="btn-sair"
+                        class="btn admin-button-secondary oculto"
+                    >
+                        Sair
+                    </button>
+                </div>
+
+                <!-- FORMULÁRIO DE CADASTRO -->
+
+                <div class="admin-panel">
+
+                    <h2 id="titulo-formulario">
+                        Cadastrar conteúdo
+                    </h2>
+
+                    <p>
+                        Adicione vídeos, imagens e informações para exibição no site.
+                    </p>
+
+                    <form id="form-conteudo" class="admin-form">
+
+                        <input
+                            type="hidden"
+                            id="conteudo-id"
+                        >
+
+                        <label for="titulo">Título do conteúdo</label>
+
+                        <input
+                            type="text"
+                            id="titulo"
+                            placeholder="Ex.: Chevrolet Onix 2022"
+                            required
+                            maxlength="200"
+                        >
+
+                        <label for="descricao">Descrição</label>
+
+                        <textarea
+                            id="descricao"
+                            placeholder="Escreva uma descrição para o conteúdo..."
+                        ></textarea>
+
+                        <label for="imagem">Imagem de capa</label>
+
+                        <input
+                            type="file"
+                            id="imagem"
+                            accept="image/jpeg,image/png,image/webp"
+                        >
+
+                        <small class="admin-help">
+                            Formatos permitidos: JPG, PNG e WEBP. Máximo de 5 MB.
+                        </small>
+
+                        <label for="video-url">Link do vídeo</label>
+
+                        <input
+                            type="url"
+                            id="video-url"
+                            placeholder="https://www.instagram.com/..."
+                            required
+                        >
+
+                        <label for="plataforma">Plataforma</label>
+
+                        <select id="plataforma">
+                            <option value="Instagram">Instagram</option>
+                            <option value="YouTube">YouTube</option>
+                            <option value="TikTok">TikTok</option>
+                            <option value="Outro">Outro</option>
+                        </select>
+
+                        <label class="admin-checkbox">
+                            <input
+                                type="checkbox"
+                                id="publicado"
+                                checked
+                            >
+                            Publicar no site
+                        </label>
+
+                        <div class="admin-actions">
+
+                            <button
+                                type="submit"
+                                class="btn"
+                                id="btn-salvar"
+                            >
+                                Salvar conteúdo
+                            </button>
+
+                            <button
+                                type="button"
+                                class="btn admin-button-secondary oculto"
+                                id="btn-cancelar"
+                            >
+                                Cancelar edição
+                            </button>
+
+                        </div>
+
+                        <p
+                            id="mensagem-admin"
+                            class="admin-message"
+                        ></p>
+
+                    </form>
+
+                </div>
+
+                <!-- LISTA DE CONTEÚDOS -->
+
+                <div class="admin-panel">
+
+                    <h2>Conteúdos cadastrados</h2>
+
+                    <p>
+                        Gerencie os vídeos que aparecem na página principal.
+                    </p>
+
+                    <div id="lista-conteudos">
+                        <p class="admin-empty">
+                            Carregando conteúdos...
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
         </div>
 
-    </section>
+    </main>
 
-</main>
+    <!-- =========================================
+         RODAPÉ ORIGINAL VELON AUTO
+         ========================================= -->
 
-<script type="module" src="./js/admin.js"></script>
+    <footer>
 
+       <div id="site-footer"></div>
+
+    <!-- MANTÉM TODA A LÓGICA ADMINISTRATIVA EXISTENTE -->
+
+    <script type="module" src="/js/admin.js"></script>
+    <script type="module" src="/js/componentes.js"></script>
 </body>
 </html>
