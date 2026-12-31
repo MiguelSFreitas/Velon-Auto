@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administração | Velon Auto</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F8F9FA;
+            color: #4B4C4D;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #E5E5E5;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        header h1 {
+            color: #0D70EE;
+            font-size: 23px;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 92%;
+            margin: 35px auto;
+        }
+
+        .painel {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,.07);
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 15px 0 7px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            font-family: inherit;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        input[type="checkbox"] {
+            width: auto;
+            margin-right: 8px;
+        }
+
+        .btn {
+            background: #0D70EE;
+            color: white;
+            border: 0;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            margin-top: 18px;
+        }
+
+        .btn:hover {
+            background: #0a5bc3;
+        }
+
+        .btn-secundario {
+            background: #555;
+        }
+
+        .btn-excluir {
+            background: #dc3545;
+        }
+
+        .btn-editar {
+            background: #198754;
+        }
+
+        .acoes {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .conteudo-item {
+            border: 1px solid #ddd;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .conteudo-item img {
+            width: 100%;
+            max-width: 160px;
+            aspect-ratio: 9 / 16;
+            object-fit: cover;
+            border-radius: 6px;
+            margin: 12px 0;
+        }
+
+        .status {
+            margin-top: 12px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .oculto {
+            display: none;
+        }
+
+        @media(max-width: 600px) {
+            .painel {
+                padding: 18px;
+            }
+
+            header h1 {
+                font-size: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Velon Auto | Administração</h1>
+    <button id="btn-sair" class="btn btn-secundario oculto">
+        Sair
+    </button>
+</header>
+
+<main class="container">
+
+    <!-- LOGIN -->
+    <section id="area-login" class="painel">
+        <h2>Acesso administrativo</h2>
+
+        <form id="form-login">
+            <label for="email">E-mail</label>
+            <input
+                type="email"
+                id="email"
+                required
+                autocomplete="username"
+            >
+
+            <label for="senha">Senha</label>
+            <input
+                type="password"
+                id="senha"
+                required
+                autocomplete="current-password"
+            >
+
+            <button type="submit" class="btn">
+                Entrar
+            </button>
+        </form>
+
+        <p id="mensagem-login" class="status"></p>
+    </section>
+
+    <!-- PAINEL -->
+    <section id="area-admin" class="oculto">
+
+        <div class="painel">
+            <h2 id="titulo-formulario">Cadastrar conteúdo</h2>
+
+            <form id="form-conteudo">
+
+                <input type="hidden" id="conteudo-id">
+
+                <label for="titulo">Título</label>
+                <input type="text" id="titulo" required maxlength="200">
+
+                <label for="descricao">Descrição</label>
+                <textarea id="descricao"></textarea>
+
+                <label for="imagem">Imagem</label>
+                <input
+                    type="file"
+                    id="imagem"
+                    accept="image/jpeg,image/png,image/webp"
+                >
+                <small>JPG, PNG ou WEBP. Máximo de 5 MB.</small>
+
+                <label for="video-url">Link do vídeo</label>
+                <input
+                    type="url"
+                    id="video-url"
+                    placeholder="https://www.instagram.com/..."
+                    required
+                >
+
+                <label for="plataforma">Plataforma</label>
+                <select id="plataforma">
+                    <option value="Instagram">Instagram</option>
+                    <option value="YouTube">YouTube</option>
+                    <option value="TikTok">TikTok</option>
+                    <option value="Outro">Outro</option>
+                </select>
+
+                <label>
+                    <input type="checkbox" id="publicado" checked>
+                    Publicar no site
+                </label>
+
+                <button type="submit" class="btn" id="btn-salvar">
+                    Salvar conteúdo
+                </button>
+
+                <button
+                    type="button"
+                    class="btn btn-secundario oculto"
+                    id="btn-cancelar"
+                >
+                    Cancelar edição
+                </button>
+
+                <p id="mensagem-admin" class="status"></p>
+
+            </form>
+        </div>
+
+        <div class="painel">
+            <h2>Conteúdos cadastrados</h2>
+            <div id="lista-conteudos">
+                Carregando conteúdos...
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<script type="module" src="./js/admin.js"></script>
+
+</body>
+</html>
